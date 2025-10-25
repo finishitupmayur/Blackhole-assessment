@@ -1,0 +1,51 @@
+/* src/styles/animatedBg.css */
+/* Animated background used with ::before and respects .light class on html/body */
+
+:root {
+  --anim-dark-a: #07121a;
+  --anim-dark-b: #0b1320;
+  --anim-light-a: #eef3f6;
+  --anim-light-b: #e6f0f3;
+}
+
+body::before,
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, var(--anim-dark-a), #071726, var(--anim-dark-b));
+  background-size: 400% 400%;
+  animation: gradientMove 18s ease-in-out infinite;
+  filter: saturate(105%);
+  opacity: 1;
+  transition: background 240ms linear, opacity 240ms linear;
+}
+
+/* Light mode: softer pastel animated background, lower opacity */
+html.light::before,
+body.light::before {
+  background: linear-gradient(120deg, var(--anim-light-a), #f6fbfb, var(--anim-light-b));
+  background-size: 400% 400%;
+  animation: gradientMove 20s ease-in-out infinite;
+  filter: saturate(95%);
+  opacity: 0.95;
+}
+
+/* keep animation subtle */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* a faint glass overlay to make cards pop in light mode */
+html.light body::after,
+html.light::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  pointer-events: none;
+}
